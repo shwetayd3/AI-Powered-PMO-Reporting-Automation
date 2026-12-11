@@ -101,4 +101,24 @@ def summarize_projects(tasks, risks_scored, overdue, deps, as_of):
         })
     return pd.DataFrame(rows)
 
+def analyze(tasks, risks, as_of):
+    as_of = pd.Timestamp(as_of)
+    overdue = find_overdue(tasks, as_of)
+    deps = find_dependency_issues(tasks, as_of)
+    scored = score_risks(risks)
+    projects = summarize_projects(tasks, scored, overdue, deps, as_of)
+    return Analysis(as_of, projects, overdue, deps, scored, upcoming_milestones(tasks, as_of))
 
+
+def to_facts(a):
+    """Compact, factual snapshot passed to the summarizer (AI or rule-based)."""
+    return {
+        "as_of": a.as_of.strftime("%Y-%m-%d"),
+        "projects": a.projects.to_dict("records"),
+        "overdue": a.overdue[["project", "task_id", "task", "owner", "days_overdue", "milestone"]].to_dict("records"),
+        "dependency_issues": a.dependencies.to_dict("records"),
+        "top_risks": a.risks.head(5)[["project", "description", "score", "rating", "owner", "mitigation"]].to_dict("records"),
+        "upcoming_milestones": [
+            {"project": r.project, "task": r.task, "due": r.due_date.strftime("%Y-%m-%d")}
+            for r in a.upcoming_milestones.itertuples()],
+    }
