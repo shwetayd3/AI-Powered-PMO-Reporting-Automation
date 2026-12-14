@@ -35,3 +35,43 @@ def _tbl(df, cols):
             cells.append(f"<td>{escape(str(v))}</td>")
         rows.append("<tr>" + "".join(cells) + "</tr>")
     return f"<div class='wrap'><table><tr>{h}</tr>{''.join(rows)}</table></div>"
+
+
+def _heatmap(risks):
+    cells = ["<div class='l'></div>"] + [f"<div class='l'>Impact {i}</div>" for i in range(1, 6)]
+    for prob in range(5, 0, -1):
+        cells.append(f"<div class='l'>Prob {prob}</div>")
+        for imp in range(1, 6):
+            n = int(((risks["probability"] == prob) & (risks["impact"] == imp)).sum())
+            band = "hi" if prob * imp >= 15 else "me" if prob * imp >= 8 else "lo"
+            cells.append(f"<div class='{band}{'' if n else ' z'}'>{n or ''}</div>")
+    return f"<div class='heat'>{''.join(cells)}</div>"
+
+
+def build_dashboard(a, summary, source):
+    p = a.projects
+    kpi = [("Projects", len(p)), ("Red / Amber / Green",
+           f"{(p.rag=='Red').sum()} / {(p.rag=='Amber').sum()} / {(p.rag=='Green').sum()}"),
+           ("Overdue tasks", len(a.overdue)), ("Dependency issues", len(a.dependencies)),
+           ("High risks", int((a.risks["rating"] == "High").sum()))]
+    kpis = "".join(f"<div class='kpi'><b>{v}</b>{escape(k)}</div>" for k, v in kpi)
+    rows = "".join(
+        f"<tr><td>{escape(r.project)}</td><td><span class='pill {r.rag}'>{r.rag}</span></td>"
+        f"<td><div class='bar' title='planned {r.planned_pct}%'><i style='width:{r.actual_pct}%'></i></div>"
+        f"<small>{r.actual_pct}% actual vs {r.planned_pct}% planned</small></td>"
+        f"<td>{r.spi}</td><td>{r.overdue_tasks}</td><td>{r.blocked}</td><td>{r.high_risks}</td></tr>"
+        for r in p.itertuples())
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>PMO Governance Dashboard</title>
+<style>{CSS}</style></head><body>
+<h1>PMO Governance Dashboard</h1><p class="sub">As of {a.as_of:%d %b %Y} · summary: {escape(source)}</p>
+<div class="kpis">{kpis}</div>
+<h2>Executive summary</h2><div class="sum">{escape(summary)}</div>
+<h2>Project health</h2><div class="wrap"><table><tr><th>Project</th><th>RAG</th><th>Progress</th><th>SPI</th>
+<th>Overdue</th><th>Blocked</th><th>High risks</th></tr>{rows}</table></div>
+<h2>Overdue tasks</h2>{_tbl(a.overdue, ["project","task","owner","due_date","days_overdue","status"])}
+<h2>Dependency issues</h2>{_tbl(a.dependencies, ["project","task","severity","issue"])}
+<h2>Risk heatmap (open risks)</h2>{_heatmap(a.risks)}
+<h2>Top risks</h2>{_tbl(a.risks.head(8), ["project","description","score","rating","owner","mitigation"])}
+<h2>Milestones due in 14 days</h2>{_tbl(a.upcoming_milestones, ["project","task","owner","due_date","status"])}
+</body></html>"""
