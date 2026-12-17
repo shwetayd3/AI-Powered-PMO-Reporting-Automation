@@ -3,7 +3,6 @@ import pandas as pd
 
 ICON = {"Green": "🟢", "Amber": "🟠", "Red": "🔴"}
 
-
 def _table(df, cols):
     if df is None or len(df) == 0:
         return "_None_\n"
@@ -12,7 +11,6 @@ def _table(df, cols):
         cells = [r[c].strftime("%Y-%m-%d") if isinstance(r[c], pd.Timestamp) else str(r[c]) for c in cols]
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines) + "\n"
-
 
 def build_report(a, summary, source):
     p = a.projects.copy()
