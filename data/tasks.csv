@@ -1,0 +1,22 @@
+task_id,project,workstream,task,owner,start_date,due_date,status,percent_complete,depends_on,milestone
+E1,ERP Migration,Discovery,Requirements sign-off,Asha,2026-09-01,2026-09-30,Done,100,,Y
+E2,ERP Migration,Data,Data mapping,Ravi,2026-10-01,2026-11-05,Done,100,E1,N
+E3,ERP Migration,Engineering,Build integration layer,Meera,2026-10-15,2026-11-25,In Progress,70,E2,N
+E4,ERP Migration,Data,Migration dry run 1,Ravi,2026-11-20,2026-12-01,Blocked,30,E3,Y
+E5,ERP Migration,QA,User acceptance testing,Karan,2026-12-02,2026-12-20,Not Started,0,E4,N
+E6,ERP Migration,Change,Training rollout,Asha,2026-12-10,2027-01-10,Not Started,0,E5,N
+E7,ERP Migration,Release,Go-live,Meera,2027-01-15,2027-01-20,Not Started,0,E5;E6,Y
+C1,Customer Portal,Design,UX design approval,Neha,2026-09-15,2026-10-10,Done,100,,Y
+C2,Customer Portal,Engineering,Frontend build,Ishaan,2026-10-11,2026-11-30,In Progress,85,C1,N
+C3,Customer Portal,Engineering,API development,Priya,2026-10-11,2026-11-20,Done,100,C1,N
+C4,Customer Portal,Security,Security review,Vikram,2026-11-25,2026-12-12,In Progress,40,C3,Y
+C5,Customer Portal,Release,Beta release,Ishaan,2026-12-05,2026-12-18,In Progress,20,C2;C4,Y
+C6,Customer Portal,Marketing,Marketing launch plan,Neha,2026-12-01,2026-12-15,In Progress,60,,N
+C7,Customer Portal,Release,Public launch,Ishaan,2027-01-05,2027-01-08,Not Started,0,C5,Y
+D1,Data Platform,Architecture,Architecture decision,Sana,2026-10-01,2026-10-20,Done,100,,Y
+D2,Data Platform,Infra,Cloud environment setup,Rohit,2026-10-21,2026-11-15,Done,100,D1,N
+D3,Data Platform,Engineering,Ingestion pipelines,Sana,2026-11-01,2026-12-10,In Progress,90,D2,N
+D4,Data Platform,Engineering,Data quality framework,Tanvi,2026-11-15,2026-12-10,In Progress,80,D2,N
+D5,Data Platform,Analytics,Dashboard layer,Tanvi,2026-12-06,2027-01-10,In Progress,10,D3,N
+D6,Data Platform,Governance,Governance sign-off,Rohit,2026-12-15,2027-01-05,Not Started,0,D4,Y
+D7,Data Platform,Release,Pilot go-live,Sana,2027-01-12,2027-01-20,Not Started,0,D5;D6,Y

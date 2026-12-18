@@ -1,9 +1,9 @@
-risk_id	project	description	probability	impact	owner	mitigation	status
-R1	ERP Migration	Legacy data quality worse than expected	4	5	Ravi	Add a cleansing sprint before dry run 2	Mitigating
-R2	ERP Migration	Integration vendor delivers late	3	4	Meera	Escalate through executive sponsor	Open
-R3	ERP Migration	Go-live clashes with fiscal year-end freeze	3	3	Asha	Agree freeze exception with Finance	Open
-R4	ERP Migration	Resource contention with finance close	2	2	Asha	Rebalance team calendar	Closed
-R5	Customer Portal	Security review finds critical issues	3	5	Vikram	Pre-scan with automated tooling	Open
-R6	Customer Portal	Launch plan depends on beta feedback	2	3	Neha	Stage launch content in two waves	Open
-R7	Data Platform	Cloud cost overrun	3	3	Rohit	Budget alerts and quarterly review	Mitigating
-R8	Data Platform	Skills gap in data quality tooling	2	3	Tanvi	Pair with platform team; targeted training	Open
+risk_id,project,description,probability,impact,owner,mitigation,status
+R1,ERP Migration,Legacy data quality worse than expected,4,5,Ravi,Add a cleansing sprint before dry run 2,Mitigating
+R2,ERP Migration,Integration vendor delivers late,3,4,Meera,Escalate through executive sponsor,Open
+R3,ERP Migration,Go-live clashes with fiscal year-end freeze,3,3,Asha,Agree freeze exception with Finance,Open
+R4,ERP Migration,Resource contention with finance close,2,2,Asha,Rebalance team calendar,Closed
+R5,Customer Portal,Security review finds critical issues,3,5,Vikram,Pre-scan with automated tooling,Open
+R6,Customer Portal,Launch plan depends on beta feedback,2,3,Neha,Stage launch content in two waves,Open
+R7,Data Platform,Cloud cost overrun,3,3,Rohit,Budget alerts and quarterly review,Mitigating
+R8,Data Platform,Skills gap in data quality tooling,2,3,Tanvi,Pair with platform team; targeted training,Open
