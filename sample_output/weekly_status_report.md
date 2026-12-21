@@ -11,3 +11,20 @@ As of 2026-12-08: 1 project(s) Green, 1 Amber, 1 Red. ERP Migration is the main 
 | ERP Migration | 🔴 Red | 42.9 | 61.9 | 0.69 | 2 | 1 | 1 |
 | Customer Portal | 🟠 Amber | 57.9 | 64.2 | 0.9 | 1 | 0 | 1 |
 | Data Platform | 🟢 Green | 54.3 | 56.1 | 0.97 | 0 | 0 | 0 |
+
+## Overdue tasks
+
+| project | task_id | task | owner | due_date | days_overdue | status |
+|---|---|---|---|---|---|---|
+| ERP Migration | E3 | Build integration layer | Meera | 2026-11-25 | 13 | In Progress |
+| Customer Portal | C2 | Frontend build | Ishaan | 2026-11-30 | 8 | In Progress |
+| ERP Migration | E4 | Migration dry run 1 | Ravi | 2026-12-01 | 7 | Blocked |
+
+## Dependency issues
+
+| project | task_id | task | severity | issue |
+|---|---|---|---|---|
+| ERP Migration | E4 | Migration dry run 1 | High | Predecessor E3 (Build integration layer) is 13d overdue |
+| ERP Migration | E5 | User acceptance testing | High | Predecessor E4 (Migration dry run 1) is blocked |
+| Customer Portal | C5 | Beta release | High | Predecessor C2 (Frontend build) is 8d overdue |
+| Customer Portal | C5 | Beta release | Medium | Started while predecessor C4 is only 40% done |
