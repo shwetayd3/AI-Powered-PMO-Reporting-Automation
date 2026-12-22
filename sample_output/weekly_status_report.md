@@ -28,3 +28,24 @@ As of 2026-12-08: 1 project(s) Green, 1 Amber, 1 Red. ERP Migration is the main 
 | ERP Migration | E5 | User acceptance testing | High | Predecessor E4 (Migration dry run 1) is blocked |
 | Customer Portal | C5 | Beta release | High | Predecessor C2 (Frontend build) is 8d overdue |
 | Customer Portal | C5 | Beta release | Medium | Started while predecessor C4 is only 40% done |
+
+## Top risks (open)
+
+| project | description | score | rating | owner | status | mitigation |
+|---|---|---|---|---|---|---|
+| ERP Migration | Legacy data quality worse than expected | 20 | High | Ravi | Mitigating | Add a cleansing sprint before dry run 2 |
+| Customer Portal | Security review finds critical issues | 15 | High | Vikram | Open | Pre-scan with automated tooling |
+| ERP Migration | Integration vendor delivers late | 12 | Medium | Meera | Open | Escalate through executive sponsor |
+| ERP Migration | Go-live clashes with fiscal year-end freeze | 9 | Medium | Asha | Open | Agree freeze exception with Finance |
+| Data Platform | Cloud cost overrun | 9 | Medium | Rohit | Mitigating | Budget alerts and quarterly review |
+| Customer Portal | Launch plan depends on beta feedback | 6 | Low | Neha | Open | Stage launch content in two waves |
+| Data Platform | Skills gap in data quality tooling | 6 | Low | Tanvi | Open | Pair with platform team; targeted training |
+
+## Milestones due in the next 14 days
+
+| project | task | owner | due_date | status |
+|---|---|---|---|---|
+| Customer Portal | Security review | Vikram | 2026-12-12 | In Progress |
+| Customer Portal | Beta release | Ishaan | 2026-12-18 | In Progress |
+
+_SPI = actual progress ÷ planned progress. Risk score = probability × impact (High ≥ 15)._
